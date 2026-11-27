@@ -1,0 +1,51 @@
+@import url('https://googleapis.com');
+
+body {
+  background-image: url(assets/images/banner_por_do_sol.png);
+  background-size: cover;
+  margin: 0; /* remove o espaço branco padrão do navegador */
+}
+
+header {
+    background-image: url(assets/images/banner_palmeiras_header.png);
+    background-size: cover;
+    color: #000000;
+    border-bottom: 4px solid #000000; /* linha preta só embaixo */
+    box-sizing: border-box;
+    padding: 2%;
+}
+
+
+.texto {
+  font-family: 'Bungee', sans-serif; /* Bem larga e blocada. Opção 2: 'Black Ops One', system-ui */
+  color: #f15596;
+  font-size: 2rem;
+  -webkit-text-stroke-width: 1.5px;   /* espessura do contorno */
+  -webkit-text-stroke-color: #000;    /* cor do contorno */
+  paint-order: stroke fill;           /* Joga o contorno para fora e deixa a letra mais grossa */
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}  
+
+
+.paginas {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  color: black;
+  text-align: left;
+  font-size: 1rem;
+  display: flex;
+  text-align: end;
+  margin: 2px;
+  justify-content: flex-end;
+  gap: 1rem;
+}  
+
+
+a {
+    text-decoration: dotted;
+    text-decoration-line: initial;
+    text-decoration-thickness: initial;
+    text-decoration-style: dotted;
+    text-decoration-color: initial;
+    color: #000000;
+}
