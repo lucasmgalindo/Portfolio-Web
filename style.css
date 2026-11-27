@@ -1,3 +1,5 @@
+@view-transition { navigation: auto; }
+
 body {
   background-image: url(assets/images/banner_por_do_sol.png);
   background-repeat: no-repeat;
@@ -35,6 +37,7 @@ header {
 }  
 
 
+/* 1. Dark pill container (this was accidentally deleted) */
 .paginas {
   background-color: #1c1c1e;
   padding: 6px;
@@ -45,7 +48,7 @@ header {
   border: 2px solid #000000;
 }
 
-
+/* 2. Base link styles inside the pill (also restored) */
 .paginas a {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 14px;
@@ -57,19 +60,37 @@ header {
   display: flex;
   align-items: center;
   gap: 8px;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease;
+  position: relative;
+  z-index: 1;
 }
-
 
 .paginas a:hover {
   color: #ffffff;
 }
 
-
+/* 3. Active link text & sliding white pill */
 .paginas a.ativo {
-  background-color: #ffffff;
+  background-color: transparent;
   color: #000000;
 }
+
+.paginas a.ativo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #ffffff;
+  border-radius: 50px;
+  z-index: -1;
+  view-transition-name: active-pill;
+}
+
+/* 4. Smooth sliding animation speed */
+::view-transition-group(active-pill) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
 
 .losango {
   color: #facc15;
