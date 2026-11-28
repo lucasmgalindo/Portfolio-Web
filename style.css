@@ -1,7 +1,26 @@
 @view-transition { navigation: auto; }
 
+:root {
+  --cor-preto: #000000;
+  --cor-branco: #ffffff;
+  --cor-escuro: #1c1c1e;
+  --cor-rosa: #f15596;
+  --cor-rosa-brilho: rgba(241, 85, 150, 0.5);
+  --cor-cinza: #a1a1aa;
+  --cor-amarelo: #facc15;
+  --cor-ciano: #00b2c6;
+  --cor-creme: #fff3c4;
+  --cor-rosa-neon: #ff1e96;
+  --cor-card: #191919;
+  --fonte-titulo: 'Anton', sans-serif;
+  --fonte-texto: 'Plus Jakarta Sans', sans-serif;
+  --fonte-destaque: 'Yellowtail', cursive;
+  --fonte-secao: 'Bebas Neue', sans-serif;
+  --fonte-etiqueta: 'Barlow Condensed', sans-serif;
+}
+
 body {
-  background-image: url(assets/images/banner_por_do_sol.png);
+  background-image: url(assets/images/listras_diagonais_rosa_amarelo_cinza.png);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -10,53 +29,48 @@ body {
   padding-bottom: 60px;
 }
 
-
 header {
   background-image: url(assets/images/banner_palmeiras_header.png);
   background-size: cover;
-  border-bottom: 4px solid #000000;
+  border-bottom: 4px solid var(--cor-preto);
   box-sizing: border-box;
-  padding: 1.5rem 2rem;
+  padding: 8px 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.2rem;     
+  gap: 8px;
 }
 
-
-.texto {
-  font-family: 'Anton', sans-serif;
+.text {
+  font-family: var(--fonte-titulo);
   text-transform: uppercase;
-  color: #f15596;
+  color: var(--cor-rosa);
   font-size: 2rem;
   letter-spacing: 1.5px;
   margin: 0;
-  -webkit-text-stroke: 1.5px #000;
+  -webkit-text-stroke: 1.5px var(--cor-preto);
   paint-order: stroke fill;
-  text-shadow: 1.5px 2px 0px #000, 0px 0px 15px rgba(241, 85, 150, 0.5);
-}  
+  text-shadow: 1.5px 2px 0px var(--cor-preto), 0px 0px 15px var(--cor-rosa-brilho);
+}
 
-
-/* 1. Dark pill container (this was accidentally deleted) */
-.paginas {
-  background-color: #1c1c1e;
+.pages {
+  background-color: var(--cor-escuro);
   padding: 6px;
   border-radius: 50px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 2px solid #000000;
+  border: 2px solid var(--cor-preto);
 }
 
-/* 2. Base link styles inside the pill (also restored) */
-.paginas a {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+.pages a {
+  font-family: var(--fonte-texto);
   font-size: 14px;
   font-weight: 600;
-  color: #a1a1aa;
+  color: var(--cor-cinza);
   text-decoration: none;
-  padding: 8px 18px;
-  border-radius: 50px;
+  padding: 2px 5px;
+  border-radius: 40px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -65,38 +79,108 @@ header {
   z-index: 1;
 }
 
-.paginas a:hover {
-  color: #ffffff;
+.pages a:hover {
+  color: var(--cor-branco);
 }
 
-/* 3. Active link text & sliding white pill */
-.paginas a.ativo {
+.pages a.ativo {
   background-color: transparent;
-  color: #000000;
+  color: var(--cor-preto);
 }
 
-.paginas a.ativo::before {
+.pages a.ativo::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-color: #ffffff;
+  background-color: var(--cor-branco);
   border-radius: 50px;
   z-index: -1;
   view-transition-name: active-pill;
 }
 
-/* 4. Smooth sliding animation speed */
 ::view-transition-group(active-pill) {
   animation-duration: 0.35s;
   animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-
 .losango {
-  color: #facc15;
-  font-size: 12px;
+  color: var(--cor-amarelo);
+  font-size: 8px;
 }
 
+main {
+  padding: 3rem 1.5rem;
+}
+
+.intro, .card {
+  background: var(--cor-card);
+  border: 3px solid var(--cor-ciano);
+  border-radius: 16px;
+  box-shadow: 10px 10px 0 var(--cor-card);
+  padding: 2rem;
+  color: var(--cor-branco);
+  font-family: var(--fonte-texto);
+  line-height: 1.6;
+}
+
+.intro {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.title, .card h3 {
+  font-family: var(--fonte-secao);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  letter-spacing: .02em;
+  line-height: 1.05;
+  color: var(--cor-creme);
+  margin: .1em 0 .2em;
+}
+
+.card h3 {
+  font-size: 2rem;
+}
+
+.neon {
+  font-family: var(--fonte-destaque);
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  color: #ff7ac4;
+  text-shadow: 0 0 6px var(--cor-rosa-neon), 0 0 18px var(--cor-rosa-neon);
+  margin: 0 0 .6em;
+}
+
+.intro a,
+.card a {
+  color: var(--cor-ciano);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.intro a:hover,
+.card a:hover {
+  text-decoration: underline;
+}
+
+.list-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 2rem auto 0;
+}
+
+.list-cards .card {
+  flex: 1 1 420px;
+  max-width: 560px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.list-cards .card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 14px 14px 0 var(--cor-branco);
+}
 
 footer {
   background-image: url(assets/images/banner_azul_footer_sem_palmeiras.png);
@@ -106,13 +190,13 @@ footer {
   left: 0;
   bottom: 0;
   width: 100%;
-  border-top: 4px solid #000000;
+  border-top: 2px solid var(--cor-preto);
   padding: 10px 0;
 }
 
 .footerText {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  color: #000000;
+  font-family: var(--fonte-texto);
+  color: var(--cor-preto);
   font-weight: 600;
   font-size: 12px;
   margin: 0;
@@ -130,12 +214,12 @@ footer {
 }
 
 .social-badge {
-  background-color: #1c1c1e;
-  color: #ffffff;
+  background-color: var(--cor-escuro);
+  color: var(--cor-branco);
   text-decoration: none;
   padding: 4px 12px;
   border-radius: 50px;
-  border: 1.5px solid #000000;
+  border: 1.5px solid var(--cor-preto);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -149,10 +233,65 @@ footer {
 }
 
 .social-badge.linkedin:hover {
-  background-color: #f15596;
+  background-color: var(--cor-rosa);
 }
 
 .social-badge.github:hover {
-  background-color: #f15596;
-  color: #000000;
+  background-color: var(--cor-rosa);
+  color: var(--cor-preto);
+}
+
+.title, .intro h2 {
+  font-family: 'Bungee', sans-serif;
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  color: var(--cor-creme);
+  text-align: center;
+  letter-spacing: 0;
+  text-shadow:
+    3px 3px 0 var(--cor-rosa-neon),
+    6px 6px 0 var(--cor-card);
+  margin: 0 0 .5em;
+}
+
+.intro-foto {
+  max-width: 900px;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.foto-card {
+  flex-shrink: 0;
+  width: 240px;
+  aspect-ratio: 4 / 5;
+  border: 3px solid var(--cor-ciano);
+  border-radius: 16px;
+  box-shadow: 8px 8px 0 var(--cor-rosa-neon);
+  overflow: hidden;
+  transform: rotate(-3deg);
+  transition: transform .3s ease;
+}
+
+.foto-card:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.foto-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+
+@media (max-width: 700px) {
+  .intro-foto {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .foto-card {
+    width: 180px;
+  }
 }

@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projetos · Lucas Galindo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;600&family=Yellowtail&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Barlow+Condensed:wght@600&family=Bungee&family=Plus+Jakarta+Sans:wght@400;600&family=Yellowtail&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
     <header>
         <a href="index.html" style="text-decoration: none;">
-            <h1 class="texto">Lucas M.B. Galindo</h1>
+            <h1 class="text">Lucas M.B. Galindo</h1>
         </a>
-        <nav class="paginas">
+        <nav class="pages">
             <a href="index.html">HOME</a>
             <a href="aboutMe.html">ABOUT ME</a>
             <a href="projects.html" class="ativo">
@@ -24,7 +24,40 @@
         </nav>
     </header>
     <main>
-        <!-- Conteúdo dos projetos aqui -->
+        <h2 class="title">Projects</h2>
+        <div class="list-cards">
+            <article class="card">
+                <h3>Projeto Maré Segura</h3>
+                <p>Create a digital totem prototype that through a server uses APIs and gathers documents,
+                 for monitoring the tide in real time (tide levels), weather forecast, moon fases,
+                 history of accidents with sharks in the beaches of Boa Viagem and Piedade, both in Recife,
+                 all of it to reduce the risk of attacks. The idea is that the beachgoers,
+                 that want to swim at the beach, will have multiple real digital totems positioned at key places,
+                 to inform and signal the risk just before they enter the water.
+                 We did together the research and organization of the project,
+                 and i was part of the design and construction of the Structure,
+                  Circuit, UI Design and Code (back and front-end).</p>
+                <a2>Ver no</a2>
+                <a href="https://github.com/emmanuelsantana-cesar/cesar-maresegura">GitHub</a>
+                <a2>|</a2>
+                <a href="https://sites.google.com/cesar.school/projetos-1-grupo-3-2026/"> Site do Projeto</a>
+            </article>
+            <article class="card">
+                <h3>Projeto CofreSeguro</h3>
+                <p>Development of a password manager with cryptography in Python, it's like a bank safe,
+                 for multiple users that safeguards their diverse service credentials.
+                 The person creates an account utilizing their e-mail as the user and creates a master password,
+                 based on the password manager requiriments. The CofreSeguro has a CRUD, so the user has the options to add,
+                 together with categorizing the password (bank/school etc) with each category having its own required password strength,
+                 list, edit, search and remove credentials, as well as, check the logs of what was done in his own "safe",
+                 ask for the password manager to generate strong passwords and tell if there are weak ones and how many.
+                 He evaluates the password strength and classifies every credential password in the users safe.
+                 Then there is an AI agent that can help the person answering questions that uses metadata with safeguards to not reveal passwords
+                 (service name/category/password strength/repeated password/last edit). I was part of the AI agent implementation and password evaluation functions.</p>
+                <a2>Ver no</a2>
+                <a href="https://github.com/rps4-school/fp-cofreSeguro">GitHub</a>
+            </article>
+        </div>
     </main>
     <footer>
         <div class="footerText">
