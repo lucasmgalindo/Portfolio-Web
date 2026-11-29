@@ -20,8 +20,6 @@ if (ageSpan) {
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-
-// ===== 1. Typing effect on the neon phrase =====
 const neon = document.querySelector('.neon');
 
 if (neon) {
@@ -47,7 +45,6 @@ if (neon) {
   }
 }
 
-// ===== 2. Cards appearing on scroll =====
 const revealItems = document.querySelectorAll('.intro, .card');
 
 if (!reduceMotion && 'IntersectionObserver' in window) {
