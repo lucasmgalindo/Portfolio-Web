@@ -13,6 +13,7 @@
   --cor-rosa-neon: #ff1e96;
   --cor-card: #191919;
   --fonte-titulo: 'Anton', sans-serif;
+  --fonte-pagina: 'Bungee', sans-serif;
   --fonte-texto: 'Plus Jakarta Sans', sans-serif;
   --fonte-destaque: 'Yellowtail', cursive;
   --fonte-secao: 'Bebas Neue', sans-serif;
@@ -83,12 +84,11 @@ header {
   color: var(--cor-branco);
 }
 
-.pages a.ativo {
-  background-color: transparent;
+.pages a.active {
   color: var(--cor-preto);
 }
 
-.pages a.ativo::before {
+.pages a.active::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -128,18 +128,38 @@ main {
   margin: 0 auto;
 }
 
-.title, .card h3 {
+.title, .intro h2 {
+  font-family: var(--fonte-pagina);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  line-height: 1.05;
+  color: var(--cor-creme);
+  text-align: center;
+  letter-spacing: 0;
+  text-shadow:
+    3px 3px 0 var(--cor-rosa-neon),
+    6px 6px 0 var(--cor-card);
+  margin: 0 0 .5em;
+}
+
+.card h3 {
   font-family: var(--fonte-secao);
   font-weight: 400;
-  font-size: clamp(2.2rem, 5vw, 3rem);
+  font-size: 2rem;
   letter-spacing: .02em;
   line-height: 1.05;
   color: var(--cor-creme);
   margin: .1em 0 .2em;
 }
 
-.card h3 {
-  font-size: 2rem;
+.label {
+  font-family: var(--fonte-etiqueta);
+  font-weight: 600;
+  font-size: .95rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--cor-ciano);
+  margin: 0;
 }
 
 .neon {
@@ -162,6 +182,129 @@ main {
   text-decoration: underline;
 }
 
+.intro-photo {
+  max-width: 900px;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.foto-card {
+  flex-shrink: 0;
+  width: 240px;
+  aspect-ratio: 4 / 5;
+  border: 3px solid var(--cor-ciano);
+  border-radius: 16px;
+  box-shadow: 8px 8px 0 var(--cor-rosa-neon);
+  overflow: hidden;
+  transform: rotate(-3deg);
+  transition: transform .3s ease;
+}
+
+.foto-card:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.foto-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.extra-section {
+  margin-top: 2.5rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1rem;
+}
+
+.chip {
+  font-family: var(--fonte-etiqueta);
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: .3rem .9rem;
+  border-radius: 50px;
+  border: 2px solid var(--cor-ciano);
+  color: var(--cor-ciano);
+  transition: background-color .2s, color .2s;
+}
+
+.chip:hover {
+  background-color: var(--cor-ciano);
+  color: var(--cor-card);
+}
+
+.interests {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.interest {
+  border: 2px solid var(--cor-rosa-neon);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  transition: transform .2s;
+}
+
+.interest:hover {
+  transform: translateY(-4px);
+}
+
+.interest .icon {
+  font-size: 2rem;
+}
+
+.interest h3 {
+  font-family: var(--fonte-secao);
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: var(--cor-creme);
+  margin: .3rem 0;
+}
+
+.intro .section-title {
+  font-family: var(--fonte-secao);
+  font-weight: 400;
+  font-size: 2.4rem;
+  letter-spacing: .02em;
+  color: var(--cor-creme);
+  text-shadow: none;
+  margin: .3rem 0 .5rem;
+}
+
+.interest p {
+  margin: 0;
+  font-size: .9rem;
+  color: var(--cor-cinza);
+}
+
+.skill-group {
+  margin-top: 1.2rem;
+}
+
+.skill-group h3 {
+  font-family: var(--fonte-secao);
+  font-weight: 400;
+  font-size: 1.5rem;
+  letter-spacing: .02em;
+  color: var(--cor-creme);
+  margin: 0 0 .4rem;
+}
+
+.skill-group .chips {
+  margin-top: 0;
+}
+
 .list-cards {
   display: flex;
   flex-wrap: wrap;
@@ -180,6 +323,44 @@ main {
 .list-cards .card:hover {
   transform: translate(-4px, -4px);
   box-shadow: 14px 14px 0 var(--cor-branco);
+}
+
+.card {
+  overflow: hidden;
+}
+
+.card-image {
+  display: block;
+  width: calc(100% + 4rem);
+  margin: -2rem -2rem 1.5rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 3px solid var(--cor-ciano);
+  transition: transform .4s ease;
+}
+
+.card:hover .card-image {
+  transform: scale(1.05);
+}
+
+.card .chips {
+  margin-top: 1rem;
+}
+
+.card .chip {
+  font-size: .8rem;
+  padding: .2rem .7rem;
+}
+
+.card-links {
+  margin: 1.2rem 0 0;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.card-links span {
+  color: var(--cor-cinza);
 }
 
 footer {
@@ -241,52 +422,8 @@ footer {
   color: var(--cor-preto);
 }
 
-.title, .intro h2 {
-  font-family: 'Bungee', sans-serif;
-  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
-  color: var(--cor-creme);
-  text-align: center;
-  letter-spacing: 0;
-  text-shadow:
-    3px 3px 0 var(--cor-rosa-neon),
-    6px 6px 0 var(--cor-card);
-  margin: 0 0 .5em;
-}
-
-.intro-foto {
-  max-width: 900px;
-  display: flex;
-  align-items: center;
-  gap: 2.5rem;
-}
-
-.foto-card {
-  flex-shrink: 0;
-  width: 240px;
-  aspect-ratio: 4 / 5;
-  border: 3px solid var(--cor-ciano);
-  border-radius: 16px;
-  box-shadow: 8px 8px 0 var(--cor-rosa-neon);
-  overflow: hidden;
-  transform: rotate(-3deg);
-  transition: transform .3s ease;
-}
-
-.foto-card:hover {
-  transform: rotate(0deg) scale(1.03);
-}
-
-.foto-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-}
-
-
 @media (max-width: 700px) {
-  .intro-foto {
+  .intro-photo {
     flex-direction: column;
     text-align: center;
   }
