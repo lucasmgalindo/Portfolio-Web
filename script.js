@@ -18,6 +18,20 @@ if (ageSpan) {
   ageSpan.textContent = age;
 }
 
+const greeting = document.getElementById('greeting');
+
+if (greeting) {
+  const hour = new Date().getHours();
+
+  if (hour >= 5 && hour < 12) {
+    greeting.textContent = 'Good morning!';
+  } else if (hour >= 12 && hour < 18) {
+    greeting.textContent = 'Good afternoon!';
+  } else {
+    greeting.textContent = 'Good evening!';
+  }
+}
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const neon = document.querySelector('.neon');
