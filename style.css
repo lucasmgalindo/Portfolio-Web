@@ -112,6 +112,7 @@ header {
 
 main {
   padding: 3rem 1.5rem;
+  flex: 1;
 }
 
 .intro, .card {
