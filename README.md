@@ -22,6 +22,7 @@ All pages share the same `style.css` and `script.js`.
 ## JavaScript features
 
 - **Automatic age:** the age on the *About Me* page is calculated from the birth date and the current date, so it updates itself every year.
+- **Time-based greeting:** the home title changes to good morning, afternoon or evening according to the visitor's time.
 - **Typing effect:** the neon phrase on the home page is typed letter by letter, then flickers like a neon sign.
 - **Cards on scroll:** the cards fade in smoothly as the page is scrolled (IntersectionObserver).
 - **Accessibility:** if the user's system is set to reduce motion, the animations are turned off.

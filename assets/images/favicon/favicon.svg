@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sun" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff1f8e"/>
+      <stop offset="1" stop-color="#ffb93c"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="2" y="2" width="60" height="60" rx="12"/></clipPath>
+  </defs>
+  <!-- dark tile with sunset stripes peeking in the corner -->
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#1a1a1a"/>
+  <g clip-path="url(#tile)" fill="url(#sun)">
+    <polygon points="38,64 64,38 64,46 46,64"/>
+    <polygon points="52,64 64,52 64,64"/>
+  </g>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="10.5" fill="none" stroke="#00b4cc" stroke-width="3"/>
+  <!-- LG monogram: pink offset shadow -->
+  <g fill="#ff1f8e" transform="translate(3 3)">
+    <path d="M10 13h9v27h11v9H10z"/>
+    <path d="M33 13h21v9H42v18h4v-6h-3v-7h11v22H33z"/>
+  </g>
+  <!-- LG monogram: cream face -->
+  <g fill="#fff3c4">
+    <path d="M10 13h9v27h11v9H10z"/>
+    <path d="M33 13h21v9H42v18h4v-6h-3v-7h11v22H33z"/>
+  </g>
+</svg>
